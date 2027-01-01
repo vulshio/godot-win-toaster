@@ -67,6 +67,13 @@
 				Emitted when the user clicks one of the action buttons configured through [member ToastOptions.actions]. [param action_index] is the zero-based index into that array.
 			</description>
 		</signal>
+		<signal name="toast_dismissed">
+			<param index="0" name="toast_id" type="int" />
+			<param index="1" name="reason" type="int" enum="WinToaster.ToastDismissalReason" />
+			<description>
+				Emitted when Windows dismisses a toast, for example when the user closes it, it times out, or the application hides it. [param reason] is one of the [enum ToastDismissalReason] values. Activating a toast also closes it, so this signal may follow [signal toast_activated] or [signal toast_action]. This is always emitted on the main thread.
+			</description>
+		</signal>
 		<signal name="toast_failed">
 			<param index="0" name="toast_id" type="int" />
 			<description>
@@ -104,6 +111,15 @@
 		</constant>
 		<constant name="TOAST_IMAGE_CROP_CIRCLE" value="1" enum="ToastImageCrop">
 			Crop the toast image to a circle.
+		</constant>
+		<constant name="TOAST_DISMISSAL_USER_CANCELED" value="0" enum="ToastDismissalReason">
+			The user dismissed the toast.
+		</constant>
+		<constant name="TOAST_DISMISSAL_APPLICATION_HIDDEN" value="1" enum="ToastDismissalReason">
+			The application hid the toast, for example through [method hide_toast].
+		</constant>
+		<constant name="TOAST_DISMISSAL_TIMED_OUT" value="2" enum="ToastDismissalReason">
+			The toast was left on screen until it expired.
 		</constant>
 		<constant name="TOAST_SOUND_DEFAULT" value="0" enum="ToastSound">
 			Default notification sound.

@@ -15,9 +15,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="godot cpp template"
+run/main_scene="res://chat_demo.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://dbx66sovxd1"
-run/main_scene="res://chat_demo.tscn"
 
 [editor_plugins]
 
