@@ -1,15 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WinToaster GDExtension\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"Language: zh_CN\n"
 
 msgid "Shows Windows toast notifications."
 msgstr "显示 Windows toast 通知。"
@@ -44,6 +39,9 @@ msgstr "用户激活（点击）toast 时发出。该信号始终在主线程发
 msgid "Emitted when the user clicks one of the action buttons configured through [member ToastOptions.actions]. [param action_index] is the zero-based index into that array."
 msgstr "用户点击通过 [member ToastOptions.actions] 配置的某个操作按钮时发出。[param action_index] 是该数组中的从 0 开始的索引。"
 
+msgid "Emitted when Windows dismisses a toast, for example when the user closes it, it times out, or the application hides it. [param reason] is one of the [enum ToastDismissalReason] values. Activating a toast also closes it, so this signal may follow [signal toast_activated] or [signal toast_action]. This is always emitted on the main thread."
+msgstr "Windows 关闭 toast 时发出，例如用户将其关闭、它超时自动消失或应用将其隐藏。[param reason] 为 [enum ToastDismissalReason] 中的一个值。激活 toast 也会将其关闭，因此该信号可能跟在 [signal toast_activated] 或 [signal toast_action] 之后。该信号始终在主线程发出。"
+
 msgid "Emitted when Windows reports that the toast could not be displayed, for example because its content or audio URI was invalid."
 msgstr "Windows 报告 toast 无法显示时发出，例如通知内容或音频 URI 无效。"
 
@@ -73,6 +71,15 @@ msgstr "将 toast 图片裁剪为正方形。"
 
 msgid "Crop the toast image to a circle."
 msgstr "将 toast 图片裁剪为圆形。"
+
+msgid "The user dismissed the toast."
+msgstr "用户关闭了该 toast。"
+
+msgid "The application hid the toast, for example through [method hide_toast]."
+msgstr "应用隐藏了该 toast，例如通过 [method hide_toast]。"
+
+msgid "The toast was left on screen until it expired."
+msgstr "该 toast 一直显示在屏幕上直到超时过期。"
 
 msgid "Default notification sound."
 msgstr "默认通知声音。"
@@ -178,3 +185,4 @@ msgstr "如果为 [code]true[/code]，会先隐藏此应用当前显示或排队
 
 msgid "System sound to play. Custom audio files are not reliably available to unpackaged desktop apps, so system sounds are preferred."
 msgstr "要播放的系统声音。自定义音频文件对未打包的桌面应用并不可靠，因此建议使用系统声音。"
+

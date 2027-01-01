@@ -12,7 +12,7 @@
 - 提示音可静音或循环播放
 - 最多 5 个操作按钮，点击回调带上按钮索引
 - 可选替换模式：新通知立即顶掉当前显示/排队的通知
-- 信号：`toast_shown`、`toast_activated`、`toast_action`、`toast_failed`
+- 信号：`toast_shown`、`toast_activated`、`toast_action`、`toast_dismissed`、`toast_failed`
 
 ## 环境要求
 
@@ -64,6 +64,7 @@ if not toaster.initialize("My Game", "MyCompany.MyGame"):
 toaster.toast_shown.connect(func(id): print("shown: ", id))
 toaster.toast_activated.connect(func(id): print("clicked: ", id))
 toaster.toast_action.connect(func(id, index): print("button ", index, " on ", id))
+toaster.toast_dismissed.connect(func(id, reason): print("dismissed: ", id, " reason: ", reason))
 toaster.toast_failed.connect(func(id): print("failed: ", id))
 
 var options := ToastOptions.new()
@@ -109,6 +110,11 @@ toaster.show_toast("标题", "正文")
 - `toast_shown(toast_id)`：通知已交给 Windows
 - `toast_activated(toast_id)`：用户点击通知本体
 - `toast_action(toast_id, action_index)`：用户点击某个操作按钮
+- `toast_dismissed(toast_id, reason)`：通知被关闭，`reason` 为
+  `TOAST_DISMISSAL_USER_CANCELED`（用户关闭）、
+  `TOAST_DISMISSAL_APPLICATION_HIDDEN`（应用隐藏）或
+  `TOAST_DISMISSAL_TIMED_OUT`（超时自动消失）；点击通知（激活）后 Windows
+  也会关闭它，因此该信号可能跟在 `toast_activated` / `toast_action` 之后
 - `toast_failed(toast_id)`：Windows 报告通知无法显示
 
 ## 重要限制

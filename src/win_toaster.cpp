@@ -19,6 +19,11 @@ static_assert(static_cast<int>(godot::WinToaster::TOAST_SOUND_DEFAULT) == static
 			  static_cast<int>(godot::WinToaster::TOAST_SOUND_CALL10) == static_cast<int>(WinToastTemplate::Call10),
 		"ToastSound must mirror WinToastTemplate::AudioSystemFile");
 
+static_assert(static_cast<int>(godot::WinToaster::TOAST_DISMISSAL_USER_CANCELED) == static_cast<int>(IWinToastHandler::UserCanceled) &&
+			  static_cast<int>(godot::WinToaster::TOAST_DISMISSAL_APPLICATION_HIDDEN) == static_cast<int>(IWinToastHandler::ApplicationHidden) &&
+			  static_cast<int>(godot::WinToaster::TOAST_DISMISSAL_TIMED_OUT) == static_cast<int>(IWinToastHandler::TimedOut),
+		"ToastDismissalReason must mirror IWinToastHandler::WinToastDismissalReason");
+
 namespace {
 
 // Godot strings are UTF-16, which matches wchar_t on Windows, so the buffer
@@ -40,23 +45,20 @@ public:
 			_toaster_id(p_toaster_id), _toast_id(std::move(p_toast_id)) {}
 
 	void toastActivated() const override { notify_signal("toast_activated"); }
-	void toastActivated(int p_action_index) const override { notify_action(p_action_index); }
+	void toastActivated(int p_action_index) const override { notify_signal("toast_action", static_cast<int64_t>(p_action_index)); }
 	void toastActivated(std::wstring) const override { notify_signal("toast_activated"); }
-	void toastDismissed(WinToastDismissalReason) const override {}
+	void toastDismissed(WinToastDismissalReason p_reason) const override {
+		notify_signal("toast_dismissed", static_cast<int64_t>(p_reason));
+	}
 	void toastFailed() const override { notify_signal("toast_failed"); }
 
 private:
-	void notify_signal(const char *p_signal) const {
+	// Every signal carries the toast id first; extra signal arguments follow.
+	template <typename... Args>
+	void notify_signal(const char *p_signal, Args... p_args) const {
 		godot::Object *toaster = godot::ObjectDB::get_instance(_toaster_id);
 		if (toaster != nullptr) {
-			toaster->call_deferred("emit_signal", godot::StringName(p_signal), _toast_id->load());
-		}
-	}
-
-	void notify_action(int p_action_index) const {
-		godot::Object *toaster = godot::ObjectDB::get_instance(_toaster_id);
-		if (toaster != nullptr) {
-			toaster->call_deferred("emit_signal", godot::StringName("toast_action"), _toast_id->load(), p_action_index);
+			toaster->call_deferred("emit_signal", godot::StringName(p_signal), _toast_id->load(), p_args...);
 		}
 	}
 
@@ -198,6 +200,7 @@ void WinToaster::_bind_methods() {
 	ADD_SIGNAL(MethodInfo("toast_shown", PropertyInfo(Variant::INT, "toast_id")));
 	ADD_SIGNAL(MethodInfo("toast_activated", PropertyInfo(Variant::INT, "toast_id")));
 	ADD_SIGNAL(MethodInfo("toast_action", PropertyInfo(Variant::INT, "toast_id"), PropertyInfo(Variant::INT, "action_index")));
+	ADD_SIGNAL(MethodInfo("toast_dismissed", PropertyInfo(Variant::INT, "toast_id"), PropertyInfo(Variant::INT, "reason")));
 	ADD_SIGNAL(MethodInfo("toast_failed", PropertyInfo(Variant::INT, "toast_id")));
 
 	BIND_ENUM_CONSTANT(TOAST_DURATION_SYSTEM);
@@ -208,6 +211,9 @@ void WinToaster::_bind_methods() {
 	BIND_ENUM_CONSTANT(TOAST_AUDIO_LOOP);
 	BIND_ENUM_CONSTANT(TOAST_IMAGE_CROP_SQUARE);
 	BIND_ENUM_CONSTANT(TOAST_IMAGE_CROP_CIRCLE);
+	BIND_ENUM_CONSTANT(TOAST_DISMISSAL_USER_CANCELED);
+	BIND_ENUM_CONSTANT(TOAST_DISMISSAL_APPLICATION_HIDDEN);
+	BIND_ENUM_CONSTANT(TOAST_DISMISSAL_TIMED_OUT);
 	BIND_ENUM_CONSTANT(TOAST_SOUND_DEFAULT);
 	BIND_ENUM_CONSTANT(TOAST_SOUND_IM);
 	BIND_ENUM_CONSTANT(TOAST_SOUND_MAIL);

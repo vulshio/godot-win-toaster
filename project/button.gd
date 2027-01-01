@@ -13,6 +13,7 @@ func _ready() -> void:
 	toaster.toast_shown.connect(_on_toast_shown)
 	toaster.toast_activated.connect(_on_toast_activated)
 	toaster.toast_action.connect(_on_toast_action)
+	toaster.toast_dismissed.connect(_on_toast_dismissed)
 	toaster.toast_failed.connect(_on_toast_failed)
 
 func _pressed() -> void:
@@ -39,6 +40,9 @@ func _on_toast_activated(toast_id: int) -> void:
 
 func _on_toast_action(toast_id: int, action_index: int) -> void:
 	print("toast_action: ", toast_id, " index: ", action_index)
+
+func _on_toast_dismissed(toast_id: int, reason: int) -> void:
+	print("toast_dismissed: ", toast_id, " reason: ", reason)
 
 func _on_toast_failed(toast_id: int) -> void:
 	print("toast_failed: ", toast_id)

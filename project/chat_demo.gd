@@ -26,6 +26,7 @@ func _ready() -> void:
 	_toaster.toast_shown.connect(_on_toast_shown)
 	_toaster.toast_activated.connect(_on_toast_activated)
 	_toaster.toast_action.connect(_on_toast_action)
+	_toaster.toast_dismissed.connect(_on_toast_dismissed)
 	_toaster.toast_failed.connect(_on_toast_failed)
 
 	send_button.pressed.connect(_send_from_input)
@@ -139,6 +140,10 @@ func _on_toast_activated(_toast_id: int) -> void:
 func _on_toast_action(_toast_id: int, action_index: int) -> void:
 	if action_index == 0:
 		_restore_window()
+
+
+func _on_toast_dismissed(toast_id: int, reason: int) -> void:
+	print("toast_dismissed: ", toast_id, " reason: ", reason)
 
 
 func _on_toast_failed(toast_id: int) -> void:

@@ -34,6 +34,15 @@ public:
 		TOAST_IMAGE_CROP_CIRCLE = 1,
 	};
 
+	// Why Windows closed a toast. The order must match
+	// IWinToastHandler::WinToastDismissalReason (and the WinRT
+	// ToastDismissalReason enum it mirrors).
+	enum ToastDismissalReason {
+		TOAST_DISMISSAL_USER_CANCELED = 0,
+		TOAST_DISMISSAL_APPLICATION_HIDDEN = 1,
+		TOAST_DISMISSAL_TIMED_OUT = 2,
+	};
+
 	// System sounds. The order must match WinToastTemplate::AudioSystemFile,
 	// which maps these to ms-winsoundevent:Notification.* URIs.
 	enum ToastSound {
@@ -99,4 +108,5 @@ public:
 VARIANT_ENUM_CAST(godot::WinToaster::ToastDuration);
 VARIANT_ENUM_CAST(godot::WinToaster::ToastAudioOption);
 VARIANT_ENUM_CAST(godot::WinToaster::ToastImageCrop);
+VARIANT_ENUM_CAST(godot::WinToaster::ToastDismissalReason);
 VARIANT_ENUM_CAST(godot::WinToaster::ToastSound);
